@@ -14,7 +14,7 @@ Because the page loads images from the `images/` folder (not embedded base64), i
 npx http-server -p 8080
 ```
 
-Then open **http://localhost:8080/Straw%20Hat%20Pirate%20Crew.html** and scroll. Move your mouse across any section to reveal that character's post-timeskip form. On touch devices, drag a finger instead.
+Then open **http://localhost:8080/** and scroll. Move your mouse across any section to reveal that character's post-timeskip form. On touch devices, drag a finger instead.
 
 ---
 
@@ -50,7 +50,7 @@ Luffy's artwork is embedded as base64 JPEGs directly in the script (the original
 ## File layout
 
 ```
-Straw Hat Pirate Crew.html   - the page (markup, styles, and the reveal script)
+index.html                   - the page (markup, styles, and the reveal script)
 images/
   luffy is embedded inline, everyone else:
   <name>-pre.jpg            - pre-timeskip art
