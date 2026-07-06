@@ -1,8 +1,8 @@
-# Straw Hat Pirate Crew — Timeskip Reveal
+# Straw Hat Pirate Crew: Timeskip Reveal
 
-An interactive scrolling page where moving your cursor over each Straw Hat carves a glowing comet trail that reveals their **post-timeskip** form underneath their **pre-timeskip** self. Ten full-screen sections — one per crew member — stacked with CSS scroll-snap. Built with a single HTML5 `<canvas>` per section, no frameworks, no build step.
+An interactive scrolling page where moving your cursor over each Straw Hat carves a glowing comet trail that reveals their **post-timeskip** form underneath their **pre-timeskip** self. Ten full-screen sections, one per crew member, stacked with CSS scroll-snap. Built with a single HTML5 `<canvas>` per section, no frameworks, no build step.
 
-The effect uses a smoothed (lerped) cursor that trails a fading line of circles. Those circles act as a mask: the post-timeskip image is composited *into* the trail shape with `source-in`, so it appears in a tapering comet that streaks behind the pointer — finished with a soft glow on the cursor head.
+The effect uses a smoothed (lerped) cursor that trails a fading line of circles. Those circles act as a mask: the post-timeskip image is composited *into* the trail shape with `source-in`, so it appears in a tapering comet that streaks behind the pointer, finished with a soft glow on the cursor head.
 
 ---
 
@@ -39,22 +39,22 @@ Luffy's artwork is embedded as base64 JPEGs directly in the script (the original
 
 ## Features
 
-- **Comet-trail reveal per section** — each of the 10 hero sections has its own independent canvas, mouse trail, and reveal state.
-- **Scroll-snap stacking** — `scroll-snap-type: y mandatory` snaps cleanly from one crew member to the next.
-- **Per-image crop tuning** — a `focusPre` / `focusPost` value (0 = top-aligned, 1 = bottom-aligned) controls where each portrait-oriented image gets cropped inside the wide `cover()` frame, so faces stay in frame instead of getting cut off by a one-size-fits-all crop.
-- **Per-section overlay control** — an optional `overlayAlpha` lets a section's darkening overlay be tuned independently (used for scenes with naturally dim source art).
-- **Responsive `cover` fitting** — images fill the full section without stretching, scaled for device pixel ratio.
+- **Comet-trail reveal per section**: each of the 10 hero sections has its own independent canvas, mouse trail, and reveal state.
+- **Scroll-snap stacking**: `scroll-snap-type: y mandatory` snaps cleanly from one crew member to the next.
+- **Per-image crop tuning**: a `focusPre` / `focusPost` value (0 = top-aligned, 1 = bottom-aligned) controls where each portrait-oriented image gets cropped inside the wide `cover()` frame, so faces stay in frame instead of getting cut off by a one-size-fits-all crop.
+- **Per-section overlay control**: an optional `overlayAlpha` lets a section's darkening overlay be tuned independently (used for scenes with naturally dim source art).
+- **Responsive `cover` fitting**: images fill the full section without stretching, scaled for device pixel ratio.
 
 ---
 
 ## File layout
 
 ```
-Straw Hat Pirate Crew.html   — the page (markup, styles, and the reveal script)
+Straw Hat Pirate Crew.html   - the page (markup, styles, and the reveal script)
 images/
-  luffy is embedded inline — everyone else:
-  <name>-pre.jpg            — pre-timeskip art
-  <name>-post.jpg           — post-timeskip art
+  luffy is embedded inline, everyone else:
+  <name>-pre.jpg            - pre-timeskip art
+  <name>-post.jpg           - post-timeskip art
 ```
 
 ---
@@ -73,7 +73,7 @@ Each non-Luffy crew member is defined as an entry in the `CREW` array inside the
   focusPre:0.05, focusPost:0.34 }
 ```
 
-`id` determines the image filenames it loads: `images/<id>-pre.jpg` and `images/<id>-post.jpg`. To swap in your own art, drop matching files in `images/` (any resolution — they're scaled to cover the section) and adjust `focusPre`/`focusPost` if the subject's face isn't centered by default.
+`id` determines the image filenames it loads: `images/<id>-pre.jpg` and `images/<id>-post.jpg`. To swap in your own art, drop matching files in `images/` (any resolution, they're scaled to cover the section) and adjust `focusPre`/`focusPost` if the subject's face isn't centered by default.
 
 ### Tuning a crop
 
@@ -98,7 +98,7 @@ Each non-Luffy crew member is defined as an entry in the `CREW` array inside the
 2. Every animation frame, the smoothed cursor position is pushed to the front of that section's own `trail` array (capped at `TRAIL_LENGTH`).
 3. On an **offscreen canvas**, each trail point is drawn as a black circle that shrinks and fades toward the tail.
 4. The **post-timeskip** image (cropped with `cover()` using `focusPost`) is composited onto that offscreen canvas with `globalCompositeOperation = 'source-in'`, so it only appears where the trail circles are.
-5. The offscreen result is drawn over the visible canvas — the post-timeskip form shows only inside the comet trail.
+5. The offscreen result is drawn over the visible canvas: the post-timeskip form shows only inside the comet trail.
 6. A radial-gradient glow is drawn at the trail head.
 
 ```
@@ -109,7 +109,7 @@ offscreen             ──► visible canvas
 glow                  ──► visible canvas (lighter blend)
 ```
 
-This whole pipeline (`cover`, `initReveal`) is shared code — it's called once per section, once for Luffy with his embedded images, and once per crew member in a loop over the `CREW` array.
+This whole pipeline (`cover`, `initReveal`) is shared code: it's called once per section, once for Luffy with his embedded images, and once per crew member in a loop over the `CREW` array.
 
 ---
 
@@ -122,7 +122,7 @@ Works in all current versions of Chrome, Edge, Firefox, and Safari. Requires Can
 ## Credits & licensing
 
 - Code: free to use and modify for your own projects.
-- **Artwork & "One Piece" / characters**: One Piece is created by Eiichiro Oda; all character art and trademarks belong to their respective rights holders. The images here are fan/demo assets — replace them with art you have the right to use before publishing.
+- **Artwork & "One Piece" / characters**: One Piece is created by Eiichiro Oda; all character art and trademarks belong to their respective rights holders. The images here are fan/demo assets, replace them with art you have the right to use before publishing.
 - The official One Piece logo typeface is proprietary and is **not** bundled; the wordmark in this demo is a CSS approximation using the free [Luckiest Guy](https://fonts.google.com/specimen/Luckiest+Guy) font.
 
 ---
